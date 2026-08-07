@@ -17,22 +17,7 @@ Extended checkbox states for Obsidian, theme-independent. SVG icons are embedded
 
 ## Installation
 
-### Manual
-
-1. Download the latest release from [Releases](https://github.com/Evgene-Kopylov/obsidian-multistate-checkboxes/releases)
-2. Extract to `.obsidian/plugins/obsidian-multistate-checkboxes/`
-3. Reload Obsidian
-4. Enable the plugin in Settings → Community plugins
-
-### From source
-
-```sh
-cd /path/to/vault/.obsidian/plugins/
-git clone https://github.com/Evgene-Kopylov/obsidian-multistate-checkboxes.git
-cd obsidian-multistate-checkboxes
-npm install
-npm run build
-```
+Search "Multistate Checkboxes" in Obsidian → Settings → Community plugins, or install from the [plugin directory](https://obsidian.md/plugins?id=multistate-checkboxes).
 
 ## Usage
 
