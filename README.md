@@ -12,28 +12,8 @@ Extended checkbox states for Obsidian, theme-independent. SVG icons are embedded
 
 ## Default States
 
-| Symbol | Purpose |
-|--------|---------|
-| `x`/`X` | Done |
-| `-` | Cancelled |
-| `>` | Deferred |
-| `<` | Scheduled |
-| `?` | Question |
-| `/` | In progress |
-| `!` | Important |
-| `*` | Priority |
-| `"` | Quote |
-| `l` | Location |
-| `i` | Info |
-| `I` | Idea |
-| `f` | Fire |
-| `k` | Key |
-| `u` | Up |
-| `d` | Down |
-| `w` | Win |
-| `p` | Pro |
-| `c` | Con |
-| `b` | Bookmark |
+![example image](example.png)
+
 
 ## Installation
 
@@ -61,12 +41,28 @@ npm run build
 In a Markdown task, use the corresponding symbol inside the brackets:
 
 ```markdown
-- [x] Completed task
-- [-] Cancelled task
-- [>] Deferred task
-- [!] Important task
+- [x] Done
+- [X] Done (capital)
+- [-] Cancelled
+- [>] Deferred
+- [<] Scheduled
 - [?] Question
 - [/] In progress
+- [!] Important
+- [*] Priority
+- ["] Quote
+- [l] Location
+- [i] Info
+- [I] Idea
+- [f] Fire
+- [k] Key
+- [u] Up
+- [d] Down
+- [w] Win
+- [p] Pro
+- [c] Con
+- [b] Bookmark
+- [ ] Todo
 ```
 
 ### Cycling
