@@ -8,6 +8,7 @@ Extended checkbox states for Obsidian, theme-independent. SVG icons are embedded
 - **Theme-independent** — all colors via Obsidian CSS variables
 - **Flexible configuration** — enable/disable states, custom colors and icons
 - **Cycling** — command to rotate through states in order
+- **Click to cycle** — click a checkbox to rotate its state (configurable)
 - Supports **Reading view** and **Live Preview**
 
 ## Default States
@@ -56,6 +57,11 @@ In a Markdown task, use the corresponding symbol inside the brackets:
 2. Run the command `Multistate Checkboxes: Cycle checkbox state`
 3. The state will change to the next one in order
 
+You can also click a checkbox to cycle its state (works in Reading view and Live
+Preview, on desktop and mobile). This is off by default — set **Click behavior →
+Cycle state** in the settings to enable it; **Native toggle** keeps the standard
+checkbox toggle.
+
 The cycle order can be configured in Settings → Multistate Checkboxes.
 
 ### Settings
@@ -66,6 +72,7 @@ In Settings → Multistate Checkboxes you can:
 - Override icon color (hex, rgb(), CSS variable)
 - Replace the SVG icon with your own
 - Configure the cycling order
+- Choose what clicking a checkbox does (**Cycle state** or **Native toggle**)
 
 ## Development
 

@@ -30,4 +30,6 @@ export interface MultistateCheckboxesSettings {
 	states: Record<string, StateSettings>;
 	/** Порядок цикла (строка из task-символов, напр. " x/>!"). */
 	cycleOrder: string;
+	/** Поведение клика по чекбоксу: "cycle" — ротация, "native" — обычный toggle. */
+	clickBehavior: "cycle" | "native";
 }

@@ -8,6 +8,7 @@ import {
 } from "./states";
 import MultistateCheckboxesSettingTab from "./settings";
 import { registerCycleCommands } from "./commands/cycle";
+import { registerClickHandler } from "./click";
 
 export default class MultistateCheckboxesPlugin extends Plugin {
 	settings!: MultistateCheckboxesSettings;
@@ -21,6 +22,7 @@ export default class MultistateCheckboxesPlugin extends Plugin {
 
 		this.updateBodyStateClasses();
 		registerCycleCommands(this);
+		registerClickHandler(this);
 	}
 
 	onunload() {
@@ -41,6 +43,9 @@ export default class MultistateCheckboxesPlugin extends Plugin {
 			}
 			if (!data.cycleOrder) {
 				data.cycleOrder = DEFAULT_CYCLE_ORDER;
+			}
+			if (data.clickBehavior === undefined) {
+				data.clickBehavior = "native";
 			}
 			this.settings = data as MultistateCheckboxesSettings;
 		} else {

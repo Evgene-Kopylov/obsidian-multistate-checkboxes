@@ -240,6 +240,7 @@ export function makeDefaultSettings(): MultistateCheckboxesSettings {
 	return {
 		states,
 		cycleOrder: DEFAULT_CYCLE_ORDER,
+		clickBehavior: "native",
 	};
 }
 
