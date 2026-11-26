@@ -20,14 +20,8 @@ export default class MultistateCheckboxesPlugin extends Plugin {
 			new MultistateCheckboxesSettingTab(this.app, this),
 		);
 
-		this.updateBodyStateClasses();
 		registerCycleCommands(this);
 		registerClickHandler(this);
-	}
-
-	onunload() {
-		const doc = this.app.workspace.containerEl.doc;
-		doc.body.removeAttribute("data-multistate-disabled");
 	}
 
 	// ─── Настройки ───────────────────────────────────────────────────────────
@@ -55,27 +49,5 @@ export default class MultistateCheckboxesPlugin extends Plugin {
 
 	async saveSettings() {
 		await this.saveData(this.settings);
-	}
-
-	// ─── Управление видимостью состояний ─────────────────────────────────────
-
-	/** Обновляет data-атрибут на body: список выключенных состояний. */
-	updateBodyStateClasses() {
-		const doc = this.app.workspace.containerEl.doc;
-		const disabled: string[] = [];
-		for (const s of ALL_STATES) {
-			if (!this.settings.states[s.task]?.enabled) {
-				disabled.push(s.task);
-			}
-		}
-		if (disabled.length > 0) {
-			doc.body.setAttribute("data-multistate-disabled", disabled.join(" "));
-		} else {
-			doc.body.removeAttribute("data-multistate-disabled");
-		}
-	}
-
-	refreshUI() {
-		this.updateBodyStateClasses();
 	}
 }

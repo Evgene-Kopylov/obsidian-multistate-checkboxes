@@ -163,9 +163,7 @@ class MultistateCheckboxesSettingTab extends PluginSettingTab {
                     toggleWrap.classList.remove("is-enabled");
                     div.classList.add("multistate-state-disabled");
                 }
-                void this.plugin.saveSettings().then(() => {
-                    this.plugin.refreshUI();
-                });
+                void this.plugin.saveSettings();
             });
             div.appendChild(toggleWrap);
 
