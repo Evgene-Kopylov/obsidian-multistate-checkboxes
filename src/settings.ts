@@ -1,5 +1,6 @@
 import {
     App,
+    DropdownComponent,
     PluginSettingTab,
     Setting,
     TextComponent,
@@ -24,6 +25,26 @@ class MultistateCheckboxesSettingTab extends PluginSettingTab {
     display(): void {
         const { containerEl } = this;
         containerEl.empty();
+
+        new Setting(containerEl)
+            .setName("Click behavior")
+            .setHeading();
+
+        new Setting(containerEl)
+            .setName("Click on checkbox")
+            .setDesc("What happens when you click a checkbox in a note.")
+            .addDropdown((dropdown: DropdownComponent) => {
+                dropdown
+                    .addOption("cycle", "Cycle state")
+                    .addOption("native", "Native toggle")
+                    .setValue(this.plugin.settings.clickBehavior)
+                    .onChange(async (value) => {
+                        this.plugin.settings.clickBehavior = value as
+                            | "cycle"
+                            | "native";
+                        await this.plugin.saveSettings();
+                    });
+            });
 
         		new Setting(containerEl)
         			.setName("States")
@@ -142,9 +163,7 @@ class MultistateCheckboxesSettingTab extends PluginSettingTab {
                     toggleWrap.classList.remove("is-enabled");
                     div.classList.add("multistate-state-disabled");
                 }
-                void this.plugin.saveSettings().then(() => {
-                    this.plugin.refreshUI();
-                });
+                void this.plugin.saveSettings();
             });
             div.appendChild(toggleWrap);
 

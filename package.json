@@ -1,6 +1,6 @@
 {
 	"name": "obsidian-multistate-checkboxes",
-	"version": "1.0.10",
+	"version": "1.1.0",
 	"description": "Theme-independent extended checkbox states with custom SVG icons",
 	"main": "main.js",
 	"type": "module",
@@ -15,6 +15,7 @@
 	"keywords": [],
 	"license": "GPL-3.0",
 	"devDependencies": {
+		"@codemirror/view": "6.38.6",
 		"@eslint/js": "^9.39.4",
 		"@types/node": "^22.15.17",
 		"esbuild": "0.25.5",

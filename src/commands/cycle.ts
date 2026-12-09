@@ -4,6 +4,48 @@ import type MultistateCheckboxesPlugin from "../main";
 
 // ─── Циклическое переключение ────────────────────────────────────────────
 
+/** Парсит строку с чекбоксом: возвращает позицию символа состояния и сам символ. */
+export function parseCheckboxLine(
+	text: string,
+): { ch: number; currentTask: string } | null {
+	const match = text.match(/^(\s*(?:[-*+]|\d+\.)\s+\[)(.)\]/);
+	if (!match) return null;
+	return { ch: match[1]!.length, currentTask: match[2]! };
+}
+
+/** Возвращает следующий символ состояния в цикле, или null, если цикл пуст. */
+export function computeNextTask(
+	plugin: MultistateCheckboxesPlugin,
+	currentTask: string,
+	direction: 1 | -1,
+): string | null {
+	const order = plugin.settings.cycleOrder;
+	const enabledTasks = ALL_STATES.filter(
+		(s) => plugin.settings.states[s.task]?.enabled,
+	).map((s) => s.task);
+
+	const validOrder: string[] = [];
+	for (const ch of order) {
+		if (enabledTasks.includes(ch) && !validOrder.includes(ch)) {
+			validOrder.push(ch);
+		}
+	}
+	for (const t of enabledTasks) {
+		if (!validOrder.includes(t)) {
+			validOrder.push(t);
+		}
+	}
+
+	if (validOrder.length === 0) return null;
+
+	const currentIdx = validOrder.indexOf(currentTask);
+	const nextIdx =
+		currentIdx >= 0
+			? (currentIdx + direction + validOrder.length) % validOrder.length
+			: (direction === 1 ? 0 : validOrder.length - 1);
+	return validOrder[nextIdx]!;
+}
+
 export function registerCycleCommands(plugin: MultistateCheckboxesPlugin): void {
 	// Команда переключения вперёд
 	plugin.addCommand({
@@ -66,14 +108,9 @@ function getCheckboxLine(
 	editor: Editor,
 ): { line: number; ch: number; currentTask: string } | null {
 	const cursor = editor.getCursor();
-	const line = editor.getLine(cursor.line);
-	const match = line.match(/^(\s*[-*]\s+\[)(.)(\].*)/);
-	if (!match) return null;
-	return {
-		line: cursor.line,
-		ch: match[1]!.length,
-		currentTask: match[2]!,
-	};
+	const parsed = parseCheckboxLine(editor.getLine(cursor.line));
+	if (!parsed) return null;
+	return { line: cursor.line, ...parsed };
 }
 
 /** Циклически переключает состояние чекбокса. */
@@ -85,35 +122,8 @@ function cycleCheckbox(
 ) {
 	const originalCursor = editor.getCursor();
 
-	const order = plugin.settings.cycleOrder;
-	const enabledTasks = ALL_STATES.filter(
-		(s) => plugin.settings.states[s.task]?.enabled,
-	).map((s) => s.task);
-
-	// Фильтруем cycleOrder: оставляем только символы из реально существующих и включённых стейтов
-	const validOrder: string[] = [];
-	for (const ch of order) {
-		if (enabledTasks.includes(ch) && !validOrder.includes(ch)) {
-			validOrder.push(ch);
-		}
-	}
-
-	// Если cycleOrder не покрывает какой-то включённый стейт — добавляем в конец
-	for (const t of enabledTasks) {
-		if (!validOrder.includes(t)) {
-			validOrder.push(t);
-		}
-	}
-
-	if (validOrder.length === 0) return;
-
-	// Находим текущий индекс и переключаем с учётом направления
-	const currentIdx = validOrder.indexOf(info.currentTask);
-	const nextIdx =
-		currentIdx >= 0
-			? (currentIdx + direction + validOrder.length) % validOrder.length
-			: (direction === 1 ? 0 : validOrder.length - 1);
-	const nextTask = validOrder[nextIdx];
+	const nextTask = computeNextTask(plugin, info.currentTask, direction);
+	if (nextTask === null) return;
 
 	// Заменяем символ в строке
 	const line = editor.getLine(info.line);
